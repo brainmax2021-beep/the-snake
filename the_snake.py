@@ -71,12 +71,12 @@ class GameObject:
 class Apple(GameObject):
     """Класс яблока, наследуется от GameObject."""
 
-    def __init__(self, occupied_cells):
+    def __init__(self, occupied_cells=()):
         """Инициализирует яблоко: задаёт цвет и случайную позицию."""
         super().__init__(body_color=APPLE_COLOR)
         self.randomize_position(occupied_cells)
 
-    def randomize_position(self, occupied_cells):
+    def randomize_position(self, occupied_cells=()):
         """Устанавливает случайное положение яблока на свободной ячейке."""
         free_cells = ALL_CELLS - set(occupied_cells)
         self.position = choice(tuple(free_cells))
