@@ -81,7 +81,9 @@ class GameObject:
             position: координаты ячейки (кортеж x, y).
             color: цвет заливки в формате RGB.
         """
-        rect = pygame.Rect(position[0], position[1], GRID_SIZE, GRID_SIZE)
+        rect = pygame.Rect(
+            position[0], position[1], GRID_SIZE, GRID_SIZE
+        )
         pygame.draw.rect(surface, color, rect)
 
 
@@ -199,7 +201,7 @@ def main():
     """Основной игровой цикл."""
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    pygame.display.set_caption("Змейка")
+    pygame.display.set_caption('Змейка')
     clock = pygame.time.Clock()
 
     snake = Snake()
@@ -218,7 +220,8 @@ def main():
             apple.randomize_position(snake.positions)
 
         # Проверка столкновения змейки с собой
-        if snake.length > 1 and snake.get_head_position() in snake.positions[1:]:
+        head = snake.get_head_position()
+        if snake.length > 1 and head in snake.positions[1:]:
             snake.reset()
             apple.randomize_position(snake.positions)
             screen.fill(BOARD_BACKGROUND_COLOR)
@@ -231,5 +234,5 @@ def main():
         clock.tick(20)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
